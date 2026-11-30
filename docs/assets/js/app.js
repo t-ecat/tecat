@@ -129,9 +129,13 @@
         const primeiroNome = res.primeiroNome || nomeSalvo || "Irmão(ã)";
         gravarMemoria("tecat_nome_usuario", primeiroNome);
 
-        if (res.precisaAceite) {
+        // Se o usuário já aceitou nesta máquina/sessão ou se o servidor diz que não precisa:
+        const jaAceitouLocal = (lerMemoria("tecat_aceite_concluido_" + emailSalvo) === "1");
+
+        if (res.precisaAceite && !jaAceitouLocal) {
           abrirTelaAtualizacaoAceite(emailSalvo, primeiroNome);
         } else {
+          gravarMemoria("tecat_aceite_concluido_" + emailSalvo, "1");
           abrirPaginaInicial(primeiroNome, emailSalvo);
         }
       } else {
@@ -141,8 +145,12 @@
       }
     } catch(err) {
       document.getElementById("app-loading").style.display = "none";
-      mostrarToast("Erro ao autenticar: " + err.message);
-      exibirTelaPortal();
+      if (emailSalvo && lerMemoria("tecat_aceite_concluido_" + emailSalvo) === "1") {
+        abrirPaginaInicial(nomeSalvo || "Irmão(ã)", emailSalvo);
+      } else {
+        mostrarToast("Erro ao autenticar: " + err.message);
+        exibirTelaPortal();
+      }
     }
   }
 
@@ -177,9 +185,12 @@
         gravarMemoria("tecat_email_usuario", email);
         gravarMemoria("tecat_nome_usuario", primeiroNome);
 
-        if (res.precisaAceite) {
+        const jaAceitouLocal = (lerMemoria("tecat_aceite_concluido_" + email) === "1");
+
+        if (res.precisaAceite && !jaAceitouLocal) {
           abrirTelaAtualizacaoAceite(email, primeiroNome);
         } else {
+          gravarMemoria("tecat_aceite_concluido_" + email, "1");
           abrirPaginaInicial(primeiroNome, email);
         }
       } else {
@@ -350,6 +361,7 @@
       const primeiroNome = res.primeiroNome || dados.nome.split(/\s+/)[0] || "Irmão(ã)";
       gravarMemoria("tecat_email_usuario", dados.email);
       gravarMemoria("tecat_nome_usuario", primeiroNome);
+      gravarMemoria("tecat_aceite_concluido_" + dados.email, "1");
       mostrarToast("Cadastro realizado com sucesso! Axé!");
       abrirPaginaInicial(primeiroNome, dados.email);
     } catch(err) {
@@ -396,8 +408,11 @@
     document.getElementById("user-bar").style.display = "none";
     document.getElementById("tela-atualizacao-aceite").style.display = "block";
 
-    // Dispara envio automático do código de reaceite
-    solicitarCodigoParaAtualizacaoUsuario();
+    const btn = document.getElementById("btn-solicitar-codigo-upd");
+    if (btn) {
+      btn.disabled = false;
+      btn.innerText = "Enviar código por e-mail ✉️";
+    }
   }
 
   async function solicitarCodigoParaAtualizacaoUsuario() {
@@ -462,6 +477,7 @@
       const primeiroNome = res.primeiroNome || lerMemoria("tecat_nome_usuario") || "Irmão(ã)";
       gravarMemoria("tecat_email_usuario", emailEmAtualizacao);
       gravarMemoria("tecat_nome_usuario", primeiroNome);
+      gravarMemoria("tecat_aceite_concluido_" + emailEmAtualizacao, "1");
       mostrarToast("Termos aceitos com sucesso! Axé!");
       abrirPaginaInicial(primeiroNome, emailEmAtualizacao);
     } catch(err) {
@@ -698,6 +714,9 @@
   // TELA PRINCIPAL (LOGADO)
   // --------------------------------------------------------------------
   function abrirPaginaInicial(nome, email) {
+    if (email) {
+      gravarMemoria("tecat_aceite_concluido_" + email, "1");
+    }
     document.getElementById("app-loading").style.display = "none";
     document.getElementById("portal-acesso").style.display = "none";
     document.getElementById("tela-atualizacao-aceite").style.display = "none";
