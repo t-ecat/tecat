@@ -503,7 +503,7 @@
     const email = emailEmAtualizacao;
     fecharModalRecusa();
 
-    const msgRecusa = "Sem o aceite não é possível usar a área de cadastrados. Para pedir a exclusão dos seus dados, escreva para " + (CONFIG.EMAIL_CONTATO || "contato@tecat.org.br") + ".";
+    const msgRecusa = "Sem o aceite não é possível usar a área de cadastrados. Para pedir a exclusão dos seus dados, escreva para " + (CONFIG.EMAIL_CONTATO || "mbastos57@gmail.com") + ".";
     alert(msgRecusa);
     mostrarToast(msgRecusa);
 
@@ -961,7 +961,7 @@
     if (ref) ref.innerText = casa.referencia ? "Referência: " + casa.referencia : "";
     if (maps && casa.linkMaps) maps.href = casa.linkMaps;
     if (waze && casa.linkWaze) waze.href = casa.linkWaze;
-    if (pixChave) pixChave.innerText = casa.chavePix || "tecat@exemplo.com";
+    if (pixChave) pixChave.innerText = casa.chavePix || "mbastos57@gmail.com";
     if (pixTitular) pixTitular.innerText = casa.titularPix ? "Titular: " + casa.titularPix : "Tenda Espírita Caboclo Arranca Toco";
     if (hist) hist.innerHTML = (casa.historico || "Fundada no amor, na fé e na caridade espiritual pura sob a bênção do Caboclo Arranca Toco.").replace(/\n/g, "<br>");
   }
