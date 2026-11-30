@@ -24,9 +24,10 @@
       background: var(--bg-page);
       color: var(--text-main);
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
       min-height: 100vh;
-      padding: 10px;
+      padding: 12px 10px;
     }
 
     .app-container {
@@ -40,6 +41,7 @@
       flex-direction: column;
       position: relative;
       min-height: 94vh;
+      margin: 0 auto;
     }
 
     /* HEADER & LOGO */
@@ -91,6 +93,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       border-bottom: 1px solid rgba(223, 184, 65, 0.3);
     }
 
@@ -305,6 +309,8 @@
       border-bottom: 1px solid #e5e7eb;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 0 4px;
     }
 
     .nav-tabs::-webkit-scrollbar {
@@ -312,25 +318,31 @@
     }
 
     .nav-tab {
-      flex: 1;
-      min-width: 72px;
-      padding: 12px 6px;
+      flex: 0 0 auto;
+      min-width: 76px;
+      padding: 12px 10px;
       text-align: center;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
       border: none;
       background: transparent;
-      border-bottom: 2px solid transparent;
-      transition: all 0.2s;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
       white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--primary);
+      background: rgba(15, 56, 45, 0.03);
     }
 
     .nav-tab.active {
       color: var(--primary);
-      border-bottom-color: var(--primary);
-      background: var(--white);
+      border-bottom-color: var(--gold);
+      background: rgba(15, 56, 45, 0.05);
+      font-weight: 700;
     }
 
     /* CONTEÚDO DAS ABAS */
@@ -625,4 +637,69 @@
     .badge-amarelo {
       background: #fef9c3;
       color: #854d0e;
+    }
+
+    /* ========================================================
+       DESIGN RESPONSIVO & MOBILE-FIRST OTIMIZADO
+       ======================================================== */
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+
+      .app-container {
+        max-width: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        min-height: 100vh;
+      }
+
+      .card-header {
+        padding: 20px 14px 16px;
+      }
+
+      .logo-tecat-img {
+        max-width: 190px;
+        width: 75%;
+      }
+
+      .user-bar-container {
+        padding: 8px 12px;
+        font-size: 0.72rem;
+      }
+
+      .tab-content {
+        padding: 12px;
+      }
+
+      .card-bloco {
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+
+      .carousel-item {
+        padding: 14px;
+      }
+
+      .cal-grid {
+        gap: 3px;
+      }
+
+      .cal-day {
+        padding: 7px 0;
+        font-size: 0.74rem;
+      }
+
+      .modal-box {
+        width: 94%;
+        max-height: 90vh;
+        border-radius: 12px;
+      }
+
+      .footer-links-geral {
+        margin-top: 18px;
+        padding: 14px 8px;
+        font-size: 0.70rem;
+      }
     }
