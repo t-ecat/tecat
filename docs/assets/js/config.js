@@ -19,7 +19,7 @@ const CONFIG = {
   DATA_VIGENCIA: "22/10/2026",
 
   // Contato institucional e Encarregado de Dados (DPO)
-  EMAIL_CONTATO: "contato@tecat.org.br",
+  EMAIL_CONTATO: "mbastos57@gmail.com",
   RESPONSAVEL_LGPD: "Mãe Iara de Oxum (Diretoria Espiritual)",
 
   // Timeout padrão das requisições HTTP (20 segundos)
