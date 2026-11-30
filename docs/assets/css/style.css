@@ -46,42 +46,40 @@
 
     /* HEADER & LOGO */
     .card-header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      background: #000000;
       color: var(--white);
-      padding: 24px 16px 20px;
+      padding: 0;
       text-align: center;
       position: relative;
       border-bottom: 3px solid var(--gold);
+      overflow: hidden;
+      line-height: 0;
     }
 
     .logo-container {
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      margin: 0;
+      padding: 0;
+      display: block;
+      width: 100%;
+      line-height: 0;
+      background: #000000;
     }
 
     .logo-tecat-img {
-      max-width: 220px;
-      width: 80%;
+      width: 100%;
+      max-width: 100%;
       height: auto;
       display: block;
       margin: 0 auto;
-      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
       transition: transform 0.3s ease;
     }
 
     .logo-tecat-img:hover {
-      transform: scale(1.02);
+      transform: scale(1.01);
     }
 
     .header-subtitulo {
-      font-size: 0.76rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #e5e7eb;
-      margin-top: 4px;
-      opacity: 0.9;
+      display: none;
     }
 
     /* USER BAR (QUANDO LOGADO) */
@@ -656,12 +654,12 @@
       }
 
       .card-header {
-        padding: 20px 14px 16px;
+        padding: 0;
       }
 
       .logo-tecat-img {
-        max-width: 190px;
-        width: 75%;
+        max-width: 100%;
+        width: 100%;
       }
 
       .user-bar-container {
